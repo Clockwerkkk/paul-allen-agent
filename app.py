@@ -5,16 +5,15 @@ import chainlit as cl
 from agent import create_paul_allen_agent
 from router import PaulAllenRouter
 
-QUERY_NORMALIZATION_PREFIX = (
-    "In the context of Paul Allen's biography and activities: "
-)
+QUERY_NORMALIZATION_PREFIX = "Paul Allen: "
+
 
 
 def normalize_query_for_retrieval(user_message: str) -> str:
     """
-    Rewrite the user query into the Paul Allen context so retrieval and
-    the agent can answer questions that are implicitly about Paul Allen
-    (e.g. his projects, ships, events) even when his name is not mentioned.
+    Place the user query in Paul Allen context so retrieval can find
+    relevant chunks for questions that are implicitly about him.
+    No keywords or suffixes are added; retrieval is driven by the query.
     """
     if not user_message or not user_message.strip():
         return user_message
